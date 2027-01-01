@@ -1217,6 +1217,22 @@ html[data-sp="l"] nav button.pl{color:#fff;background:linear-gradient(135deg,#65
 </style>
 </head>
 <body>
+<div id="splash" onclick="this.remove()">
+  <div class="sp-title"><span>TEACHER’S</span> <b>LIFE</b></div>
+  <p id="sp-quote">“Setiap ilmu yang dibagikan dengan tulus akan menemukan jalannya.”</p>
+</div>
+<style>
+#splash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;background:linear-gradient(#b5d6f8,#fbd6e8);font-family:system-ui,sans-serif;animation:sp-out .6s ease 3s forwards}
+#splash .sp-title{font-size:34px;font-weight:800}
+#splash .sp-title span{color:#d9467c}
+#splash .sp-title b{color:#1f6fd6}
+#sp-quote{margin-top:24px;max-width:320px;font-size:18px;line-height:1.6;font-style:italic;color:#33415c}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+</style>
+<script>
+(function(){var q=["Setiap ilmu yang dibagikan dengan tulus akan menemukan jalannya.","Pelan tidak apa-apa, yang penting terus melangkah.","Satu senyum di kelas bisa mengubah hari seorang murid.","Mengajar dengan hati, beristirahat tanpa rasa bersalah.","Hari ini tidak harus sempurna untuk tetap berarti."];
+document.getElementById("sp-quote").textContent="“"+q[new Date().getDate()%q.length]+"”";})();
+</script>
 <div class="tabs" id="tb"></div>
 <main id="v"></main>
 <nav><button data-p="home" onclick="go('home')"><b>🏠</b>Home</button><button data-p="kalender" onclick="go('kalender')"><b>📅</b>Kalender</button><button data-p="todo" onclick="go('todo')"><b>✅</b>To-do</button><button data-p="workspace" onclick="go('workspace')"><b>🧰</b>Menu</button></nav>
