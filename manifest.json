@@ -2,7 +2,7 @@
   "name": "Teacher’s Life",
   "short_name": "Teacher’s Life",
   "start_url": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#d8d8f0",
   "theme_color": "#b5d6f8",
   "icons": [
