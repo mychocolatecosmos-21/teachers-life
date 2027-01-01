@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teacher’s Life</title>
-<link rel="icon" href="icon-glass-192.png">
-<link rel="apple-touch-icon" href="icon-glass-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ED8FB5">
 <link href="https://fonts.googleapis.com/css2?family=Mansalva&family=Covered+By+Your+Grace&family=La+Belle+Aurore&family=Sacramento&family=Caveat:wght@600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -1217,22 +1218,6 @@ html[data-sp="l"] nav button.pl{color:#fff;background:linear-gradient(135deg,#65
 </style>
 </head>
 <body>
-<div id="splash" onclick="this.remove()">
-  <div class="sp-title"><span>TEACHER’S</span> <b>LIFE</b></div>
-  <p id="sp-quote">“Setiap ilmu yang dibagikan dengan tulus akan menemukan jalannya.”</p>
-</div>
-<style>
-#splash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;background:linear-gradient(#b5d6f8,#fbd6e8);font-family:system-ui,sans-serif;animation:sp-out .6s ease 3s forwards}
-#splash .sp-title{font-size:34px;font-weight:800}
-#splash .sp-title span{color:#d9467c}
-#splash .sp-title b{color:#1f6fd6}
-#sp-quote{margin-top:24px;max-width:320px;font-size:18px;line-height:1.6;font-style:italic;color:#33415c}
-@keyframes sp-out{to{opacity:0;visibility:hidden}}
-</style>
-<script>
-(function(){var q=["Setiap ilmu yang dibagikan dengan tulus akan menemukan jalannya.","Pelan tidak apa-apa, yang penting terus melangkah.","Satu senyum di kelas bisa mengubah hari seorang murid.","Mengajar dengan hati, beristirahat tanpa rasa bersalah.","Hari ini tidak harus sempurna untuk tetap berarti."];
-document.getElementById("sp-quote").textContent="“"+q[new Date().getDate()%q.length]+"”";})();
-</script>
 <div class="tabs" id="tb"></div>
 <main id="v"></main>
 <nav><button data-p="home" onclick="go('home')"><b>🏠</b>Home</button><button data-p="kalender" onclick="go('kalender')"><b>📅</b>Kalender</button><button data-p="todo" onclick="go('todo')"><b>✅</b>To-do</button><button data-p="workspace" onclick="go('workspace')"><b>🧰</b>Menu</button></nav>
@@ -2100,6 +2085,24 @@ function T(on,ic,t,sub,oc,extra){return '<button type="button" class="dzt'+(on?'
 return '<div class="dzg3">'+T(sn.dh,LS.pg,'Salat Dhuha','Pagi, sebelum Zuhur','snT(\''+k+'\',\'dh\')')
 +T(tl,LS.qr,'Tilawah',tlTxt(k),'lfTl(\''+k+'\')','<span class="tdl" onclick="event.stopPropagation();go(\'lf_tilawah\')">Detail \u203a</span>')
 +T(d.ps,LS.rm,'Puasa sunnah','Senin, Kamis, dll','lfPs(\''+k+'\')')+'</div>'}
+</script>
+<script>
+function hdList(){var f=LF();return f.hd||(f.hd=[])}
+function hdOf(k){return hdList().filter(function(p){return p[0]<=k&&(!p[1]||k<p[1])})[0]}
+function hdDays(a,b){return Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5)}
+function hdStart(){var k=val('hd_in'),t=ymd(new Date());if(!k||k>t||hdOf(k))return;var L=hdList();if(L.some(function(p){return p[0]>k}))return;L.push([k,null]);save();render()}
+function hdEnd(){var k=val('hd_in'),L=hdList(),p=L[L.length-1];if(!p||p[1]||!k||k<=p[0]||k>ymd(new Date()))return;p[1]=k;save();render()}
+function hdDel(i){hdList().splice(i,1);save();render()}
+function cHd(k){var t=ymd(new Date()),L=hdList(),p=L[L.length-1],on=p&&!p[1],cur=hdOf(k);
+var h='<div class="card"><b>'+(cur?'Haid hari ke-'+(hdDays(cur[0],k)+1):'Sedang suci')+'</b><p class="em" style="margin:4px 0 8px;font-size:13px">'+(on?'Kalau sudah suci, pilih tanggal mulai salat lagi.':'Kalau haid datang, pilih tanggal mulainya.')+'</p><div class="row2"><input type="date" id="hd_in" max="'+t+'" value="'+t+'" aria-label="Tanggal"><button class="btn" onclick="'+(on?'hdEnd()':'hdStart()')+'">'+(on?'Sudah suci':'Mulai haid')+'</button></div>';
+if(L.length)h+='<details style="margin-top:10px"><summary>Catatan haid</summary>'+L.map(function(x,i){return '<div class="r"><div class="x"><b>'+tgl(x[0])+'</b><small>'+(x[1]?'Suci '+tgl(x[1])+' · '+hdDays(x[0],x[1])+' hari':'Belum suci')+(i?' · jarak '+hdDays(L[i-1][0],x[0])+' hari dari sebelumnya':'')+'</small></div><button class="lk" onclick="hdDel('+i+')">Hapus</button></div>'}).reverse().join('')+'</details>';
+return h+'</div>'}
+cSalat=(function(o){return function(k){return hdOf(k)?cHd(k)+'<div class="card">Sedang haid, salat libur dulu. Dzikir dan doa tetap bisa.</div>':cHd(k)+o(k)}})(cSalat);
+cIb3=(function(o){return function(k){if(!hdOf(k))return o(k);var d=LG(k),tl=tlDone(d,LF());return '<div class="dzg3"><button type="button" class="dzt'+(tl?' on':'')+'" aria-pressed="'+tl+'" onclick="lfTl(\''+k+'\')"><span class="dzi">'+LS.qr+'</span><b>Tilawah</b><small>Tidak dihitung saat haid</small><i>'+(tl?'\u2713':'')+'</i></button></div>'}})(cIb3);
+lfSc=(function(o){return function(k){if(!hdOf(k))return o(k);var d=LG(k),n=(d.z.p?1:0)+(d.z.q?1:0);return {n:n,t:2,p:n*50}}})(lfSc);
+vLRiw=(function(o){return function(){var h=o();lfDays(14).forEach(function(k){if(!hdOf(k))return;var a="lfd=\\'"+k+"\\'";a="lfd='"+k+"'";var i=h.indexOf(a);if(i<0)return;var j=h.indexOf('Salat ',i);if(j>=0)h=h.slice(0,j)+'Haid'+h.slice(h.indexOf(' ·',j))});return h}})(vLRiw);
+vLProg=(function(o){return function(){var n=lfDays(7).filter(function(k){return !hdOf(k)}).length,st=0,a=lfDays(60);for(var i=0;i<a.length;i++){if(hdOf(a[i]))continue;var d=LG(a[i]);if(SL.every(function(y){return d.s[y[0]]}))st++;else if(i>0)break}var sl=0;lfDays(7).forEach(function(k){if(!hdOf(k))SL.forEach(function(y){if(LG(k).s[y[0]])sl++})});return o().replace(/<b>\d+\/35<\/b>/,'<b>'+sl+'/'+n*5+'</b>').replace(/(<span>Beruntun<\/span><b>)\d+/,'$1'+st)}})(vLProg);
+render();
 </script>
 </body>
 </html>
